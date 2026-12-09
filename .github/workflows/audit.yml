@@ -1,0 +1,30 @@
+name: Audit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1' # каждый понедельник: сайт мог измениться
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Lighthouse (mobile + desktop)
+        run: npm run audit:lighthouse
+      - name: axe-core (WCAG 2.1 AA)
+        run: npm run audit:axe
+      - name: Сводка в интерфейс GitHub
+        run: cat reports/lighthouse-summary.md reports/axe-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-reports
+          path: reports/
