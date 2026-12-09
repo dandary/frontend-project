@@ -1,0 +1,22 @@
+{
+  "name": "arcane-forge-quality-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Аудит доступности, производительности и качества веб-приложения Arcane Forge (Lighthouse + axe-core)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "audit:lighthouse": "node scripts/lighthouse.mjs",
+    "audit:axe": "node scripts/axe.mjs",
+    "audit": "npm run audit:lighthouse && npm run audit:axe"
+  },
+  "author": "Alevtina Timeeva",
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.65.2"
+  }
+}
